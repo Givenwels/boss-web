@@ -1,0 +1,26 @@
+#boss-collector-banner {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  z-index: 2147483647;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font: 12px/1.4 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  padding: 8px 12px;
+  border-radius: 6px;
+  max-width: 280px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  pointer-events: auto;
+}
+#boss-collector-banner.paused { background: #d9822b; }
+#boss-collector-banner.error  { background: #c0392b; }
+#boss-collector-banner button {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border: 1px solid #fff;
+  background: transparent;
+  color: #fff;
+  border-radius: 3px;
+  cursor: pointer;
+  font: inherit;
+}

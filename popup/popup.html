@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+  <title>Boss 岗位采集</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">B</div>
+      <div class="brand-text">
+        <h1>Boss 岗位采集</h1>
+        <p class="sub">本地汇总 · Excel + 截图</p>
+      </div>
+    </div>
+    <div id="status" class="status idle">等待开始</div>
+  </header>
+
+  <form id="form" class="card">
+    <div class="field">
+      <label for="company">公司名称 <span class="unit">可选</span></label>
+      <input id="company" type="text" placeholder="智谱华章 / 阿里巴巴 …（填了会与关键词合并搜索）" />
+    </div>
+
+    <div class="field">
+      <label for="keyword">岗位关键词</label>
+      <input id="keyword" type="text" required placeholder="前端开发 / 数据标注 …" />
+    </div>
+
+    <div class="field">
+      <label for="city">城市</label>
+      <input id="city" type="text" required placeholder="上海 / 北京 / 深圳 …" />
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="salaryMin">薪资下限 <span class="unit">K</span></label>
+        <input id="salaryMin" type="number" min="0" step="1" placeholder="15" />
+      </div>
+      <div class="sep-dash">—</div>
+      <div class="field">
+        <label for="salaryMax">薪资上限 <span class="unit">K</span></label>
+        <input id="salaryMax" type="number" min="0" step="1" placeholder="40" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="maxCount">最大数量</label>
+        <input id="maxCount" type="number" min="1" max="200" value="20" />
+      </div>
+      <div class="field flex-2">
+        <label for="folder">保存子目录</label>
+        <input id="folder" type="text" placeholder="留空按时间命名" />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="startBtn" type="submit" class="primary">开始采集</button>
+      <button id="stopBtn" type="button" class="ghost" disabled>停止</button>
+    </div>
+  </form>
+
+  <section class="card log-card">
+    <div class="log-head">
+      <span class="log-title">运行日志</span>
+      <span id="logCount" class="log-count">0</span>
+    </div>
+    <ul id="log"></ul>
+  </section>
+
+  <footer class="foot">
+    保存于 <code>Downloads/boss-collector/</code>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
